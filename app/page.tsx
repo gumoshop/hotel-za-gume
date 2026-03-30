@@ -10,6 +10,12 @@ type Zapis = {
   phone: string;
   vehicle: string;
   plate: string;
+  tireBrand: string;
+  tireDimension: string;
+  tireSeason: string;
+  tireQuantity: string;
+  tireCondition: string;
+  storageLocation: string;
   note: string;
   reminderDate: string;
   checkInDate: string;
@@ -24,6 +30,14 @@ export default function Home() {
   const [phone, setPhone] = useState("");
   const [vehicle, setVehicle] = useState("");
   const [plate, setPlate] = useState("");
+
+  const [tireBrand, setTireBrand] = useState("");
+  const [tireDimension, setTireDimension] = useState("");
+  const [tireSeason, setTireSeason] = useState("Ljetne");
+  const [tireQuantity, setTireQuantity] = useState("4");
+  const [tireCondition, setTireCondition] = useState("");
+  const [storageLocation, setStorageLocation] = useState("");
+
   const [note, setNote] = useState("");
   const [reminderDate, setReminderDate] = useState("");
   const [records, setRecords] = useState<Zapis[]>([]);
@@ -117,6 +131,12 @@ export default function Home() {
       phone: phone.trim(),
       vehicle: vehicle.trim(),
       plate: plate.trim().toUpperCase(),
+      tireBrand: tireBrand.trim(),
+      tireDimension: tireDimension.trim(),
+      tireSeason: tireSeason,
+      tireQuantity: tireQuantity,
+      tireCondition: tireCondition.trim(),
+      storageLocation: storageLocation.trim(),
       note: note.trim(),
       reminderDate,
       checkInDate: new Date().toISOString(),
@@ -130,6 +150,12 @@ export default function Home() {
     setPhone("");
     setVehicle("");
     setPlate("");
+    setTireBrand("");
+    setTireDimension("");
+    setTireSeason("Ljetne");
+    setTireQuantity("4");
+    setTireCondition("");
+    setStorageLocation("");
     setNote("");
     setReminderDate("");
   }
@@ -155,6 +181,15 @@ Kupac: ${record.customerName}
 Telefon: ${record.phone}
 Vozilo: ${record.vehicle}
 Registracija: ${record.plate}
+
+PODACI O GUMAMA
+Marka: ${record.tireBrand || "-"}
+Dimenzija: ${record.tireDimension || "-"}
+Sezona: ${record.tireSeason || "-"}
+Količina: ${record.tireQuantity || "-"}
+Stanje: ${record.tireCondition || "-"}
+Lokacija: ${record.storageLocation || "-"}
+
 Datum zaprimanja: ${formatDateTime(record.checkInDate)}
 Podsjetnik: ${record.reminderDate ? formatDate(record.reminderDate) : "nije postavljen"}
 Napomena: ${record.note || "-"}
@@ -176,6 +211,7 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
             .row { margin-bottom:10px; }
             .title { font-size:24px; font-weight:bold; margin-bottom:4px; }
             .subtitle { color:#666; margin-bottom:16px; }
+            .section { margin-top:18px; margin-bottom:8px; font-weight:bold; }
           </style>
         </head>
         <body>
@@ -193,6 +229,15 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
             <div class="row"><strong>Telefon:</strong> ${record.phone}</div>
             <div class="row"><strong>Vozilo:</strong> ${record.vehicle}</div>
             <div class="row"><strong>Registracija:</strong> ${record.plate}</div>
+
+            <div class="section">Podaci o gumama</div>
+            <div class="row"><strong>Marka gume:</strong> ${record.tireBrand || "-"}</div>
+            <div class="row"><strong>Dimenzija:</strong> ${record.tireDimension || "-"}</div>
+            <div class="row"><strong>Sezona:</strong> ${record.tireSeason || "-"}</div>
+            <div class="row"><strong>Količina:</strong> ${record.tireQuantity || "-"}</div>
+            <div class="row"><strong>Stanje:</strong> ${record.tireCondition || "-"}</div>
+            <div class="row"><strong>Lokacija u skladištu:</strong> ${record.storageLocation || "-"}</div>
+
             <div class="row"><strong>Datum zaprimanja:</strong> ${formatDateTime(record.checkInDate)}</div>
             <div class="row"><strong>Podsjetnik:</strong> ${record.reminderDate ? formatDate(record.reminderDate) : "nije postavljen"}</div>
             <div class="row"><strong>Napomena:</strong> ${record.note || "-"}</div>
@@ -268,7 +313,7 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-3xl border border-zinc-800 bg-zinc-950/90 p-6 shadow-2xl">
-            <h2 className="mb-5 text-2xl font-bold text-red-400">Unos kupca</h2>
+            <h2 className="mb-5 text-2xl font-bold text-red-400">Unos kupca i guma</h2>
 
             <div className="grid gap-4 md:grid-cols-2">
               <input
@@ -297,6 +342,54 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
                 placeholder="Registracija"
                 value={plate}
                 onChange={(e) => setPlate(e.target.value)}
+              />
+
+              <input
+                className="rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none focus:border-red-500"
+                placeholder="Marka gume"
+                value={tireBrand}
+                onChange={(e) => setTireBrand(e.target.value)}
+              />
+
+              <input
+                className="rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none focus:border-red-500"
+                placeholder="Dimenzija gume (npr. 205/55 R16)"
+                value={tireDimension}
+                onChange={(e) => setTireDimension(e.target.value)}
+              />
+
+              <select
+                className="rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none focus:border-red-500"
+                value={tireSeason}
+                onChange={(e) => setTireSeason(e.target.value)}
+              >
+                <option>Ljetne</option>
+                <option>Zimske</option>
+                <option>All season</option>
+              </select>
+
+              <select
+                className="rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none focus:border-red-500"
+                value={tireQuantity}
+                onChange={(e) => setTireQuantity(e.target.value)}
+              >
+                <option>1</option>
+                <option>2</option>
+                <option>4</option>
+              </select>
+
+              <input
+                className="rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none focus:border-red-500"
+                placeholder="Stanje guma"
+                value={tireCondition}
+                onChange={(e) => setTireCondition(e.target.value)}
+              />
+
+              <input
+                className="rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none focus:border-red-500"
+                placeholder="Lokacija u skladištu (npr. Red A / Polica 2)"
+                value={storageLocation}
+                onChange={(e) => setStorageLocation(e.target.value)}
               />
 
               <input
@@ -349,6 +442,12 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
                     <div><strong>Telefon:</strong> {selectedRecord.phone}</div>
                     <div><strong>Vozilo:</strong> {selectedRecord.vehicle}</div>
                     <div><strong>Registracija:</strong> {selectedRecord.plate}</div>
+                    <div><strong>Marka gume:</strong> {selectedRecord.tireBrand || "-"}</div>
+                    <div><strong>Dimenzija:</strong> {selectedRecord.tireDimension || "-"}</div>
+                    <div><strong>Sezona:</strong> {selectedRecord.tireSeason || "-"}</div>
+                    <div><strong>Količina:</strong> {selectedRecord.tireQuantity || "-"}</div>
+                    <div><strong>Stanje:</strong> {selectedRecord.tireCondition || "-"}</div>
+                    <div><strong>Lokacija:</strong> {selectedRecord.storageLocation || "-"}</div>
                     <div><strong>Datum zaprimanja:</strong> {formatDateTime(selectedRecord.checkInDate)}</div>
                     <div><strong>Podsjetnik:</strong> {selectedRecord.reminderDate ? formatDate(selectedRecord.reminderDate) : "-"}</div>
                     <div><strong>Napomena:</strong> {selectedRecord.note || "-"}</div>
@@ -364,6 +463,12 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
                         phone: selectedRecord.phone,
                         vehicle: selectedRecord.vehicle,
                         plate: selectedRecord.plate,
+                        tireBrand: selectedRecord.tireBrand,
+                        tireDimension: selectedRecord.tireDimension,
+                        tireSeason: selectedRecord.tireSeason,
+                        tireQuantity: selectedRecord.tireQuantity,
+                        tireCondition: selectedRecord.tireCondition,
+                        storageLocation: selectedRecord.storageLocation,
                       })}
                       size={180}
                     />
@@ -373,7 +478,7 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
                 <textarea
                   readOnly
                   value={buildReceiptText(selectedRecord)}
-                  className="min-h-[220px] w-full rounded-2xl border border-zinc-700 bg-black px-4 py-3 text-sm text-zinc-200 outline-none"
+                  className="min-h-[260px] w-full rounded-2xl border border-zinc-700 bg-black px-4 py-3 text-sm text-zinc-200 outline-none"
                 />
 
                 <button
@@ -411,6 +516,9 @@ Kupac ovu potvrdu može koristiti pri preuzimanju guma.
                       </div>
                       <div className="text-sm text-zinc-400">
                         {record.vehicle} / {record.plate}
+                      </div>
+                      <div className="text-sm text-zinc-500">
+                        {record.tireBrand || "-"} / {record.tireDimension || "-"} / {record.storageLocation || "-"}
                       </div>
                     </div>
 
