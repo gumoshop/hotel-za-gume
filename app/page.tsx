@@ -21,8 +21,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white p-6">
       <div className="max-w-4xl mx-auto space-y-6">
-
-        {/* HEADER */}
         <div className="flex items-center justify-between border-b border-red-600 pb-4">
           <h1 className="text-3xl font-bold tracking-wide text-red-500">
             GUMO SHOP
@@ -30,7 +28,6 @@ export default function Home() {
           <span className="text-sm text-gray-400">Hotel za gume</span>
         </div>
 
-        {/* FORM */}
         <div className="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-800">
           <h2 className="text-xl mb-4 text-red-400">Unos kupca</h2>
 
@@ -66,7 +63,8 @@ export default function Home() {
 
           <div className="mt-4 flex items-center justify-between">
             <h3 className="text-lg">
-              Broj skladištenja: <span className="text-red-500 font-bold">{broj}</span>
+              Broj skladištenja:{" "}
+              <span className="text-red-500 font-bold">{broj}</span>
             </h3>
 
             <button
@@ -78,7 +76,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* QR */}
         <div className="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-800 text-center">
           <h2 className="text-xl mb-4 text-red-400">QR kod za kupca</h2>
 
@@ -92,7 +89,6 @@ export default function Home() {
             Kupac može pokazati ovaj QR kod prilikom preuzimanja guma
           </p>
         </div>
-
       </div>
     </div>
   );
